@@ -5,7 +5,7 @@ import * as Constants from './blog-post-constants';
 
 //TODO: ajaxHandler to be in commons
 const makeAjaxCall = (endpoint, options) => {
-    return fetch(endpoint, options).then(response => response.json()).catch(response => response);
+    return fetch(endpoint, options).then(response => { if (!response.ok) { throw new Error('Request failed: ' + response.status); } return response.json(); }).catch(() => null);
 }
 
 const ajaxHandler = function* (endpoint, options) {  
@@ -17,7 +17,7 @@ const ajaxHandler = function* (endpoint, options) {
 
 const getBlogPosts = function* (action){
     let {errorAction, successAction} = action.data;
-    let response = yield call(ajaxHandler, '//api.myjson.com/bins/rz0wi', {});
+    let response = yield call(ajaxHandler, 'https://api.myjson.com/bins/rz0wi', {});
 
     if (Array.isArray(response)) {
         yield put({

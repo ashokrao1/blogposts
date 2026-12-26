@@ -6,10 +6,6 @@ class BlogPostComponent extends PureComponent {
     //     super(props);
     // }
 
-    componentWillReceiveProps(nextProps) {
-        console.log(nextProps);
-    }
-
     componentDidMount() {
         this.props.getBlogPosts();
     }
@@ -18,7 +14,8 @@ class BlogPostComponent extends PureComponent {
         const {blogPosts} = this.props;
         return blogPosts.map((post, index, array) => {
             return (
-                <BlogTile 
+                <BlogTile
+                key={post.id || index}
                 {...post} 
                 showImage= {index%2 === 0}  
                 showBody = {index%2 === 1}
@@ -33,7 +30,7 @@ class BlogPostComponent extends PureComponent {
         if (!blogPosts){
             return  <div className='blogposts'>Loading...</div>;
         } else if (!Array.isArray(blogPosts)) {
-            return  <div className='blogposts'>blogPosts</div>;
+            return  <div className='blogposts'>Could not load blog posts.</div>;
         }
         return (
             <div className='blogposts'>

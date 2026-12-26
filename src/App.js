@@ -11,7 +11,7 @@ function App() {
       </header>
       <BlogPosts />
       <footer>
-      @2015 copyright .all right reserved
+      © 2015. All rights reserved.
       </footer>
     </div>
   );
