@@ -23,7 +23,7 @@ class BlogTile extends PureComponent {
                 <div><h2>{title}</h2></div>
                 <label>{new Date().toLocaleDateString('en-US',  {day: 'numeric', month: 'short', year: 'numeric' })}</label>
                 {showBody ? <div><p>{this.truncate(body, 100)}</p></div> : null}
-                <a href='JavaScript:Void(0);' role='button'>Read more</a>
+                <button type='button'>Read more</button>
                 </div>
                 
             </div>

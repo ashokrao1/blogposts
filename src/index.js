@@ -1,6 +1,6 @@
 
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import { Provider } from 'react-redux';
 import { createStore, applyMiddleware } from 'redux';
@@ -22,11 +22,10 @@ let store = createStore(
 );
 sagaMiddleware.run(mainSaga);
 
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
     <Provider store={store}>
         <App />
-    </Provider>, 
-    document.getElementById('root')
+    </Provider>
 );
 
 // If you want your app to work offline and load faster, you can change
