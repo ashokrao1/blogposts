@@ -17,7 +17,7 @@ const ajaxHandler = function* (endpoint, options) {
 
 const getBlogPosts = function* (action){
     let {errorAction, successAction} = action.data;
-    let response = yield call(ajaxHandler, 'https://api.myjson.com/bins/rz0wi', {});
+    let response = yield call(ajaxHandler, 'https://jsonplaceholder.typicode.com/posts', {});
 
     if (Array.isArray(response)) {
         yield put({

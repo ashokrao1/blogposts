@@ -4,7 +4,8 @@ class BlogTile extends PureComponent {
 
     //move this to util
     truncate(str, len) {
-        return (str.length > len) ? str.substr(0, str.length-4) + '...' : str;
+        const text = typeof str === 'string' ? str : '';
+        return (text.length > len) ? text.slice(0, Math.max(0, len - 3)) + '...' : text;
     }
 
     render() {

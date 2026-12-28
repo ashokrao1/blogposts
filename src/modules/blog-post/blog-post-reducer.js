@@ -5,7 +5,7 @@ const initialState = {
 };
 
 const getBlogPosts = (blogPosts) => {
-    return blogPosts.slice(0,8);
+    return Array.isArray(blogPosts) ? blogPosts.slice(0,8) : [];
 }
 
 const BlogPostReducer = (state = { ...initialState }, action) => {
